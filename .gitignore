@@ -1,0 +1,34 @@
+﻿# Unity generated files (at any depth)
+Library/
+Temp/
+Obj/
+obj/
+Build/
+Builds/
+Logs/
+UserSettings/
+.vs/
+.idea/
+_Recovery/
+_Recovery.meta
+bin/
+
+# Unity-generated IDE project files only
+prototype/UnityProject/*.csproj
+prototype/UnityProject/*.sln
+*.user
+*.suo
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary archives
+*.zip.tmp
