@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="RoboQuest is a human-in-the-loop robotics simulation and data platform exploring plan, fail, diagnose, repair and retry workflows.">
+  <title>RoboQuest — Plan. Fail. Repair. Learn.</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--line:#26364d;--text:#edf3fb;--muted:#a9b8cb;--cyan:#66d9e8;--lime:#b9ed83;--violet:#b8a5ff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1b3150 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:inherit}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:.08em}.brand span{color:var(--cyan)}.nav a{color:var(--muted);text-decoration:none;font-size:.92rem;margin-left:20px}
+    .hero{padding:86px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:center}.eyebrow{color:var(--lime);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}.hero h1{font-size:clamp(2.7rem,6vw,5.3rem);line-height:1.02;letter-spacing:-.055em;margin:18px 0}.hero h1 em{font-style:normal;color:var(--cyan)}.lead{color:var(--muted);font-size:1.12rem;max-width:660px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;border:1px solid var(--line)}.primary{background:var(--cyan);color:#07131c;border-color:var(--cyan)}.secondary{background:#15243a}
+    .flow{padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#17263b,#0e1929);box-shadow:0 24px 70px #0005}.flow h2{font-size:1rem;margin:0 0 18px;color:var(--muted)}.steps{display:grid;gap:10px}.step{display:flex;align-items:center;gap:14px;padding:13px;border-radius:12px;background:#0d1726;border:1px solid #26364d}.num{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#20364a;color:var(--cyan);font-weight:800}.step strong{display:block}.step small{color:var(--muted)}
+    section{padding:48px 0;border-top:1px solid var(--line)}.section-head{max-width:700px;margin-bottom:24px}h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;margin:0 0 12px}.section-head p,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.card .tag{font-size:.75rem;color:var(--cyan);text-transform:uppercase;letter-spacing:.12em;font-weight:700}.card h3{margin:10px 0 8px}.card p{margin:0;color:var(--muted);font-size:.95rem}
+    .notice{border:1px solid #5b5231;background:#292719;border-radius:14px;padding:18px 20px;color:#e9dfb8}.notice strong{color:#fff1b7}.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.list{padding-left:20px;color:var(--muted)}.list li{margin:8px 0}.footer{padding:32px 0 50px;color:var(--muted);font-size:.9rem}.footer a{color:var(--cyan)}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:58px 0 44px}.grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}.nav .links{display:none}.wrap{width:min(100% - 28px,1100px)}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <div class="brand">ROBO<span>QUEST</span></div>
+    <div class="links"><a href="#concept">Concept</a><a href="#prototype">Prototype</a><a href="#status">Status</a><a href="https://github.com/MajidAbbasii/RoboQuest-Demo">GitHub</a></div>
+  </header>
+  <main class="wrap">
+    <section class="hero" style="border:0">
+      <div>
+        <div class="eyebrow">Human-in-the-loop robotics research prototype</div>
+        <h1>Plan.<br><em>Fail.</em><br>Repair. Learn.</h1>
+        <p class="lead">RoboQuest explores how people and robot systems can collaborate through task planning, explainable failure diagnosis, corrective actions and repeatable recovery.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/MajidAbbasii/RoboQuest-Demo">Explore the repository ↗</a>
+          <a class="btn secondary" href="https://github.com/MajidAbbasii/RoboQuest-Demo/blob/master/DEMO_GUIDE_FA.md">Demo guide</a>
+        </div>
+      </div>
+      <aside class="flow" aria-label="RoboQuest workflow">
+        <h2>THE PLAN–FAIL–REPAIR LOOP</h2>
+        <div class="steps">
+          <div class="step"><span class="num">01</span><div><strong>Plan</strong><small>Define the task and intended outcome</small></div></div>
+          <div class="step"><span class="num">02</span><div><strong>Execute</strong><small>Run the robot task sequence</small></div></div>
+          <div class="step"><span class="num">03</span><div><strong>Diagnose</strong><small>Identify and explain what went wrong</small></div></div>
+          <div class="step"><span class="num">04</span><div><strong>Repair</strong><small>Propose and validate a correction</small></div></div>
+          <div class="step"><span class="num">05</span><div><strong>Retry & learn</strong><small>Re-plan and evaluate the outcome</small></div></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="concept">
+      <div class="section-head"><div class="eyebrow">The concept</div><h2>Robotics that learns from recovery</h2><p>Rather than treating failure as the end of a task, RoboQuest frames it as a structured opportunity for human guidance, system recovery and research data collection.</p></div>
+      <div class="grid">
+        <article class="card"><div class="tag">01 / Human guidance</div><h3>Human-in-the-loop</h3><p>A person can inspect a task outcome, reason about a failure and guide a corrective step.</p></article>
+        <article class="card"><div class="tag">02 / Repeatability</div><h3>Structured recovery</h3><p>A shared workflow makes planning, execution, diagnosis, repair and retry explicit.</p></article>
+        <article class="card"><div class="tag">03 / Research data</div><h3>Learning from attempts</h3><p>The long-term direction is to capture structured task and recovery traces for research.</p></article>
+      </div>
+    </section>
+
+    <section id="prototype">
+      <div class="section-head"><div class="eyebrow">Current prototype</div><h2>A first Pick-and-Place vertical slice</h2><p>The current Unity demonstration focuses on a simple tabletop task with a keyboard-driven visual sequence.</p></div>
+      <div class="split">
+        <article class="card"><h3>What you can try</h3><ul class="list"><li>Open the Unity project with Unity 6.3 LTS (6000.3.30f1).</li><li>Open <code>Assets/Scenes/RoboQuest_Main.unity</code>.</li><li>Enter Play mode and press Space to advance each stage.</li><li>Press R to reset the scenario.</li></ul><a href="https://github.com/MajidAbbasii/RoboQuest-Demo/blob/master/DEMO_GUIDE_FA.md">Read the full demo guide ↗</a></article>
+        <article class="card"><h3>Included in the repository</h3><ul class="list"><li>Unity prototype project and scene.</li><li>Unity-independent C# workflow core.</li><li>Deterministic self-test harness.</li><li>xArm6 URDF source package and license notes.</li><li>Proposal draft and supporting documentation.</li></ul><a href="https://github.com/MajidAbbasii/RoboQuest-Demo">Browse project files ↗</a></article>
+      </div>
+    </section>
+
+    <section id="status">
+      <div class="section-head"><div class="eyebrow">Honest project status</div><h2>Prototype today. Research platform ahead.</h2><p>RoboQuest is an early demonstrator, not a production robotics system. The page distinguishes what has been shown from what remains future work.</p></div>
+      <div class="notice"><strong>Important limitation:</strong> The current arm animation is a procedural visual placeholder. The included xArm6 model/URDF has not been validated for articulation, inverse kinematics, collision checking or physical grasping. This repository does not yet provide a playable browser build.</div>
+      <div class="grid" style="margin-top:16px">
+        <article class="card"><div class="tag">Demonstrated</div><h3>Pick-and-Place sequence</h3><p>Visual approach, grasp, lift, transfer, lower, release and reset flow.</p></article>
+        <article class="card"><div class="tag">Checked</div><h3>Core self-tests</h3><p>26 of 26 Unity-independent C# self-tests passed for the published snapshot.</p></article>
+        <article class="card"><div class="tag">Future work</div><h3>Robot validation</h3><p>Articulated xArm6 motion, IK, planning, collision and physics-based grasp remain unvalidated.</p></article>
+      </div>
+      <p class="muted" style="margin-top:18px">For the complete verified scope and limitations, see <a href="https://github.com/MajidAbbasii/RoboQuest-Demo/blob/master/DEMO_STATUS.md">DEMO_STATUS.md</a>.</p>
+    </section>
+  </main>
+  <footer class="wrap footer">RoboQuest Demo · Research prototype · <a href="https://github.com/MajidAbbasii/RoboQuest-Demo">GitHub repository</a></footer>
+</body>
+</html>
