@@ -2,6 +2,12 @@
 
 RoboQuest is a human-in-the-loop robotics research prototype exploring how task attempts, failures, human corrections and successful recovery can become structured learning data.
 
+## Download the Windows demo
+
+[Download RoboQuest Demo 0.2.0 (Windows, ZIP)](downloads/RoboQuest_Demo_0.2.0_Windows.zip)
+
+Extract the archive, open `START_HERE_FA.txt`, then run `RoboQuestDemo.exe`.
+
 ## Run the interactive demo
 
 - Unity Editor: **6000.3.30f1**
