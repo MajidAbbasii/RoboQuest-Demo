@@ -55,9 +55,9 @@
     </section>
 
     <section id="prototype">
-      <div class="section-head"><div class="eyebrow">Current prototype</div><h2>A first Pick-and-Place vertical slice</h2><p>The current Unity demonstration focuses on a simple tabletop task with a keyboard-driven visual sequence.</p></div>
+      <div class="section-head"><div class="eyebrow">Current prototype</div><h2>An interactive puzzle mission</h2><p>The current Unity demo is a colourful, keyboard-controlled 3D level: guide a friendly robot, navigate around an obstacle, pick up an energy cube and deliver it to the goal.</p></div>
       <div class="split">
-        <article class="card"><h3>What you can try</h3><ul class="list"><li>Open the Unity project with Unity 6.3 LTS (6000.3.30f1).</li><li>Open <code>Assets/Scenes/RoboQuest_Main.unity</code>.</li><li>Enter Play mode and press Space to advance each stage.</li><li>Press R to reset the scenario.</li></ul><a href="https://github.com/MajidAbbasii/RoboQuest-Demo/blob/master/DEMO_GUIDE_FA.md">Read the full demo guide ↗</a></article>
+        <article class="card"><h3>What you can try</h3><ul class="list"><li>Open the Unity project with Unity 6000.3.30f1.</li><li>Open <code>Assets/Scenes/RoboQuest_Main.unity</code> and enter Play mode.</li><li>Use WASD / arrow keys to move and E to pick up or drop the cube.</li><li>Navigate around the red barrier and reach the green portal. Press R to restart.</li></ul><a href="https://github.com/MajidAbbasii/RoboQuest-Demo/blob/master/DEMO_GUIDE_FA.md">Read the full demo guide ↗</a></article>
         <article class="card"><h3>Included in the repository</h3><ul class="list"><li>Unity prototype project and scene.</li><li>Unity-independent C# workflow core.</li><li>Deterministic self-test harness.</li><li>xArm6 URDF source package and license notes.</li><li>Proposal draft and supporting documentation.</li></ul><a href="https://github.com/MajidAbbasii/RoboQuest-Demo">Browse project files ↗</a></article>
       </div>
     </section>
@@ -66,7 +66,7 @@
       <div class="section-head"><div class="eyebrow">Honest project status</div><h2>Prototype today. Research platform ahead.</h2><p>RoboQuest is an early demonstrator, not a production robotics system. The page distinguishes what has been shown from what remains future work.</p></div>
       <div class="notice"><strong>Important limitation:</strong> The current arm animation is a procedural visual placeholder. The included xArm6 model/URDF has not been validated for articulation, inverse kinematics, collision checking or physical grasping. This repository does not yet provide a playable browser build.</div>
       <div class="grid" style="margin-top:16px">
-        <article class="card"><div class="tag">Demonstrated</div><h3>Pick-and-Place sequence</h3><p>Visual approach, grasp, lift, transfer, lower, release and reset flow.</p></article>
+        <article class="card"><div class="tag">Demonstrated</div><h3>Interactive mission</h3><p>Player movement, obstacle failure, object interaction, delivery and restart.</p></article>
         <article class="card"><div class="tag">Checked</div><h3>Core self-tests</h3><p>26 of 26 Unity-independent C# self-tests passed for the published snapshot.</p></article>
         <article class="card"><div class="tag">Future work</div><h3>Robot validation</h3><p>Articulated xArm6 motion, IK, planning, collision and physics-based grasp remain unvalidated.</p></article>
       </div>

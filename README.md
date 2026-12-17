@@ -1,14 +1,35 @@
-﻿# RoboQuest — Demo Edition | 11 December 2026
+﻿# RoboQuest — Interactive Demo Edition
 
-## Package contents
-- `proposal/`: complete reviewed proposal draft v1.1 and its supporting design, dataset, governance, compliance and work-package documents.
-- `prototype/UnityProject/`: Unity 6.3 LTS project used for the live Pick-and-Place demonstration.
-- `prototype/Core/` and `prototype/Tests/`: Unity-independent workflow/data core and deterministic self-test harness.
-- `DEMO_GUIDE_FA.md`: Persian runbook and presenter script.
-- `DEMO_STATUS.md`: verified scope and limitations; use this to describe the prototype accurately.
+RoboQuest is a human-in-the-loop robotics research prototype exploring how task attempts, failures, human corrections and successful recovery can become structured learning data.
 
-## Important
-This is a demonstration package, not a funding submission and not a production robotics system. The proposal describes planned funded work; it does not claim that all proposed features exist. The Unity demo is a visual Pick-and-Place vertical slice. The animated arm is a procedural visual placeholder; the imported xArm6 URDF/model is included for ongoing integration but its articulation, IK, collision behaviour and physical grasp are not validated.
+## Run the interactive demo
 
-## Open the prototype
-Open `prototype/UnityProject/` with Unity `6000.3.30f1` and open `Assets/Scenes/RoboQuest_Main.unity`. Allow Package Manager to resolve dependencies. See `DEMO_GUIDE_FA.md` before presenting.
+- Unity Editor: **6000.3.30f1**
+- Project: `prototype/UnityProject/`
+- Startup scene: `Assets/Scenes/RoboQuest_Main.unity`
+- Enter Play Mode. The colourful first-playable level launches automatically.
+- Controls: **WASD / Arrow keys** move, **E** pick up or drop the energy cube, **R** restart.
+
+Read [`DEMO_GUIDE_FA.md`](DEMO_GUIDE_FA.md) for a short presenter script and the exact run sequence.
+
+## What this build demonstrates
+
+- A playable navigation and delivery puzzle with a route obstacle.
+- Human-controlled robot movement, object interaction, failure feedback and mission completion.
+- Append-only JSON Lines event capture with episode and event IDs, parent links, sequence numbers, attempt numbers, timestamps, state snapshots and outcome/reason codes.
+- A Unity-independent workflow core with **26/26** deterministic self-tests passing in the current workspace.
+
+## Honest scope
+
+This is a visual game/simulation prototype. It does **not** yet run a trained AI policy, control an articulated xArm6, validate IK or robot motion planning, or simulate physical grasp/contact dynamics. The current player-controlled robot is a game character, not a validated robot digital twin. See [`DEMO_STATUS.md`](DEMO_STATUS.md).
+
+## Repository contents
+
+- `prototype/UnityProject/` — Unity project and playable level.
+- `prototype/Core/`, `prototype/Tests/` — independent workflow core and self-tests.
+- `proposal/` — research proposal and supporting design documents.
+- `docs/` — public project landing page source.
+
+## Data location
+
+The game writes `roboquest-episodes-v2.jsonl` under Unity's `Application.persistentDataPath`. The exact absolute path is printed in the Unity Console at startup. The file is append-only; each restart begins a new episode without deleting previous episodes.

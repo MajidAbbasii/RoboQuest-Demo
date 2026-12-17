@@ -1,4 +1,4 @@
-﻿# Unity generated files (at any depth)
+# Unity generated files (at any depth)
 Library/
 Temp/
 Obj/
@@ -32,3 +32,6 @@ Thumbs.db
 
 # Temporary archives
 *.zip.tmp
+
+# Generated demo release packages
+release/

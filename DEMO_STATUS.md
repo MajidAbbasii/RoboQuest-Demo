@@ -1,30 +1,35 @@
-﻿# RoboQuest — Demo Status (verified 10 December 2026)
+# RoboQuest Demo 0.2.0 — verified scope
 
-## Demonstrated
-- Unity scene and Pick-and-Place blockout.
-- Keyboard-driven visual sequence: approach, grasp, lift, transfer, lower, release, reset.
-- User previously confirmed the box reaches the green target and reset restores the starting state.
-- The current Console alignment message reported `link_base` and `RobotBaseMountMarker` at the same world position `(0.00, 0.76, -0.35)`; the applied offset was zero. This confirms coordinate alignment at that check, not robot kinematics.
-- Unity-independent C# core self-tests: 26/26 passed in Release on 10 December 2026.
-- xArm6 URDF and associated mesh assets are included with source/license notes. Importing the visual model is not equivalent to validating its joints or motion.
+## Included in this demo
 
-## Not yet demonstrated / not validated
-- Real xArm6 articulation or joint-command execution.
-- Inverse kinematics, reachability envelope calibration, trajectory planning or collision checking.
-- Physics-based grasp, contact, friction, object stability or calibrated placement.
-- Complete in-Unity human plan / failure diagnosis / repair / validation / retry interface.
-- Sorting and Stacking task implementations.
-- Real-robot hardware connection or sim-to-real transfer.
-- A validated research dataset or user-study results.
+- A runtime-generated, colourful 3D puzzle level launched automatically when the Unity scene enters Play Mode.
+- Keyboard movement, a route obstacle, a pick-up/drop interaction, a delivery goal and restart.
+- Explicit attempt, success and failure events for navigation and object interaction.
+- Append-only JSONL output to `roboquest-episodes-v2.jsonl` under `Application.persistentDataPath`.
+- Event schema v2 fields: episode ID, event ID, parent event ID, per-episode sequence, attempt number, UTC timestamp, event type, actor, action, target, reason code, outcome, robot position and carrying state.
+- Episode terminal states for mission completion, manual reset and application close.
+- Unity-independent workflow core self-tests: **26/26 passed** in Release during this preparation session.
 
-## Proposal status
-The accompanying proposal is draft v1.1. It is a design and funding proposal, not a claim that the full platform exists or that the project is submission-ready. Applicant eligibility and team evidence, budget, technical feasibility evidence, rights verification for all assets, user-study procedures, and live application-form checks remain open. The skills subsection is intentionally left blank.
+## Not included / not validated
 
-## Reproducible core check
-From `prototype/` run:
+- A trained machine-learning model or autonomous policy executing actions in the game.
+- A complete human diagnosis/repair form or in-game annotation workflow. The current demo captures player actions, failures, retries via restart and outcomes; it does not yet capture free-text repair explanations.
+- Articulated xArm6 control, joint commands, inverse kinematics, robot trajectory planning, calibrated collision checking or physics-based grasping.
+- Hardware connection, sim-to-real transfer, validated research dataset or user-study results.
+- A verified Windows player build. The Unity project is configured for a Windows build, but a player executable must still be generated and smoke-tested on the target machine.
+
+## Test evidence
+
+The independent C# core test command is:
 
 ```powershell
 dotnet run --project .\Tests\RoboQuest.Core.SelfTest.csproj -c Release
 ```
 
-Expected result for the checked source snapshot: `RESULT: 26/26 passed`.
+Result in the preparation workspace: `RESULT: 26/26 passed`.
+
+The Unity first-playable script has been updated for schema v2 and episode termination handling. A fresh Unity compile and full Play Mode smoke test are still required before distributing the executable.
+
+## Accurate one-sentence description
+
+**RoboQuest is an interactive human-in-the-loop puzzle simulation that records structured task attempts, failures and outcomes as a foundation for future research on learning high-level robot strategies from human demonstrations and recovery traces.**

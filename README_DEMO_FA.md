@@ -1,14 +1,46 @@
-﻿# RoboQuest — Demo Edition | 11 December 2026
+﻿# RoboQuest — نسخه دمو تعاملی
 
-## Package contents
-- `proposal/`: complete reviewed proposal draft v1.1 and its supporting design, dataset, governance, compliance and work-package documents.
-- `prototype/UnityProject/`: Unity 6.3 LTS project used for the live Pick-and-Place demonstration.
-- `prototype/Core/` and `prototype/Tests/`: Unity-independent workflow/data core and deterministic self-test harness.
-- `DEMO_GUIDE_FA.md`: Persian runbook and presenter script.
-- `DEMO_STATUS.md`: verified scope and limitations; use this to describe the prototype accurately.
+RoboQuest یک نمونه پژوهشی انسان‌درحلقه برای بررسی تعامل انسان با عامل رباتیک است؛ تمرکز آن ثبت تلاش، شکست، اصلاح و نتیجه موفق به‌عنوان داده ساخت‌یافته است.
 
-## Important
-This is a demonstration package, not a funding submission and not a production robotics system. The proposal describes planned funded work; it does not claim that all proposed features exist. The Unity demo is a visual Pick-and-Place vertical slice. The animated arm is a procedural visual placeholder; the imported xArm6 URDF/model is included for ongoing integration but its articulation, IK, collision behaviour and physical grasp are not validated.
+## اجرای سریع
 
-## Open the prototype
-Open `prototype/UnityProject/` with Unity `6000.3.30f1` and open `Assets/Scenes/RoboQuest_Main.unity`. Allow Package Manager to resolve dependencies. See `DEMO_GUIDE_FA.md` before presenting.
+1. پروژه `prototype/UnityProject` را با Unity نسخه `6000.3.30f1` باز کنید.
+2. صحنه `Assets/Scenes/RoboQuest_Main.unity` را باز کنید.
+3. وارد Play Mode شوید؛ مرحله رنگی به‌صورت خودکار ساخته می‌شود.
+4. روی پنجره Game کلیک کنید تا ورودی صفحه‌کلید فعال شود.
+
+**کنترل‌ها:** WASD یا کلیدهای جهت برای حرکت، E برای برداشتن/گذاشتن مکعب، R برای شروع مجدد.
+
+## قابلیت‌هایی که در دمو نشان داده می‌شوند
+
+- حرکت ربات بازی‌گونه در محیط سه‌بعدی و انتخاب مسیر دور مانع.
+- برداشتن مکعب انرژی و رساندن آن به دروازه سبز.
+- نمایش بازخورد هنگام برخورد با مانع یا تعامل ناموفق.
+- ثبت رویدادهای هر مأموریت در فایل JSONL با شناسه یکتا، ترتیب رویداد، شماره تلاش، زمان، موقعیت، نتیجه، دلیل شکست و پیوند رویداد فرزند به تلاش والد.
+- حفظ تاریخچه؛ شروع دوباره یک مأموریت جدید می‌سازد و لاگ‌های قبلی را پاک نمی‌کند.
+
+## اجرای سناریوی پیشنهادی برای ارزیاب
+
+1. چند ثانیه حرکت کنید و کلید را رها کنید تا حرکت موفق ثبت شود.
+2. عمداً به مانع قرمز برخورد کنید تا رویداد شکست ثبت شود.
+3. به سمت مکعب زرد بروید و پیش از نزدیک‌شدن، E را بزنید تا شکست تعامل ثبت شود.
+4. نزدیک مکعب شوید، E را بزنید و آن را بردارید.
+5. از یکی از دو انتهای مانع عبور کنید و مکعب را به دروازه سبز برسانید.
+6. پس از پایان، در صورت نیاز R را بزنید تا یک Episode تازه شروع شود.
+
+## محل فایل داده
+
+در شروع بازی، مسیر کامل فایل `roboquest-episodes-v2.jsonl` در Unity Console چاپ می‌شود. فایل در `Application.persistentDataPath` ذخیره می‌شود. برای ارائه، پس از پایان Play Mode همان فایل را کپی کنید؛ فایل را هنگام اجرای بازی جابه‌جا نکنید.
+
+## متن پیشنهادی معرفی (حدود یک دقیقه)
+
+«RoboQuest یک محیط بازی‌گونه برای مطالعه یادگیری از تعامل و بازیابی پس از شکست است. در این نسخه، کاربر یک ربات همراه را کنترل می‌کند تا یک مکعب انرژی را به هدف برساند. محیط عمداً مانع و تعامل ناموفق دارد تا فقط موفقیت ثبت نشود؛ تلاش، شکست، علت شکست، وضعیت محیط و نتیجه اصلاح نیز به‌صورت رویدادهای متصل و زمان‌مند ذخیره می‌شوند. هدف پژوهشی نهایی، استفاده از مسیرهای انسانیِ موفق و ناموفق برای آموزش و ارزیابی یک سیاست انتخاب راهبرد در سطح وظیفه است. این نسخه هنوز مدل آموزش‌دیده یا کنترل فیزیکی ربات واقعی ندارد؛ اکنون در حال اعتبارسنجی تجربه بازی و کیفیت داده‌های جمع‌آوری‌شده هستیم.»
+
+## محدودیت‌ها را شفاف بگویید
+
+- حرکت ربات در این نسخه کنترل بازی‌گونه است و فرمان مفصل واقعی نیست.
+- مدل یادگیری ماشین هنوز آموزش داده نشده و در بازی تصمیم‌گیر مستقل نیست.
+- IK، برنامه‌ریزی مسیر ربات واقعی، تشخیص برخورد فیزیکی و grasp physics اعتبارسنجی نشده‌اند.
+- هسته مستقل C# تعداد ۲۶ تست خودکار دارد؛ این تست‌ها جایگزین تست Unity یا اعتبارسنجی سخت‌افزار نیستند.
+
+برای وضعیت کامل، فایل `DEMO_STATUS.md` را ببینید.
